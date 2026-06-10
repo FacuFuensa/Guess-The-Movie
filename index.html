@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Guess The Movie</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">🎟️</span>
+          <div>
+            <p>Guess The Movie</p>
+            <h1>Adivina la película</h1>
+          </div>
+        </div>
+
+        <div class="score-strip" aria-label="Marcador">
+          <div class="score-item">
+            <span>Puntos</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="score-item">
+            <span>Racha</span>
+            <strong id="streakValue">0</strong>
+          </div>
+          <div class="score-item">
+            <span>Mejor</span>
+            <strong id="bestValue">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="stage" id="stage" aria-labelledby="gameTitle">
+          <div class="marquee">
+            <span class="bulb-row" aria-hidden="true"></span>
+            <div>
+              <span id="roundLabel">Ronda 1</span>
+              <h2 id="gameTitle">¿Qué película es?</h2>
+            </div>
+            <span class="bulb-row" aria-hidden="true"></span>
+          </div>
+
+          <div class="emoji-board" id="emojiBoard" aria-live="polite"></div>
+
+          <form class="guess-form" id="guessForm" autocomplete="off">
+            <label for="guessInput">Tu respuesta</label>
+            <div class="answer-row">
+              <input
+                id="guessInput"
+                name="guess"
+                type="text"
+                placeholder="Empieza a escribir una película"
+                aria-controls="suggestions"
+                aria-expanded="false"
+              >
+              <button type="submit">Adivinar</button>
+            </div>
+            <ul class="suggestions" id="suggestions" role="listbox" hidden></ul>
+            <p class="attempt-feedback" id="attemptFeedback" hidden></p>
+
+            <section class="attempted-tray" aria-labelledby="attemptedTitle">
+              <div>
+                <h3 id="attemptedTitle">Ya intentaste</h3>
+                <span id="attemptedCount">0</span>
+              </div>
+              <ul id="attemptedList" class="attempted-list"></ul>
+              <p id="emptyAttempts" class="empty-attempts">Todavía no intentaste ninguna película</p>
+            </section>
+          </form>
+
+          <div class="status" id="statusMessage" aria-live="assertive"></div>
+
+          <div class="actions">
+            <button class="secondary" id="skipButton" type="button">Pasar</button>
+            <button id="nextButton" type="button" disabled>Siguiente</button>
+          </div>
+        </section>
+
+        <aside class="side-panel" aria-label="Pistas y ronda">
+          <div class="hint-meter">
+            <span>Intentos para pista</span>
+            <strong id="hintCountdown">3</strong>
+          </div>
+
+          <section class="hints-section">
+            <h2>Pistas</h2>
+            <ol id="hintsList" class="hints-list"></ol>
+            <p id="emptyHints" class="empty-hints">Sin pistas desbloqueadas</p>
+          </section>
+
+          <dl class="round-details">
+            <div>
+              <dt>Errores</dt>
+              <dd id="wrongValue">0</dd>
+            </div>
+            <div>
+              <dt>Catálogo</dt>
+              <dd><span id="movieCount">0</span> películas</dd>
+            </div>
+          </dl>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./movie-data.js" defer></script>
+    <script src="./game-core.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
